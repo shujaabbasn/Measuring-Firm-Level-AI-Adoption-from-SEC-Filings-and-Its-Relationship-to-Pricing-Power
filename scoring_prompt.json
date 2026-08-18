@@ -1,0 +1,64 @@
+{
+  "system_prompt": "You are analyzing corporate disclosure text from SEC 10-K filings. Your task is to measure realized economic integration of artificial intelligence (AI) technologies in the firm. Carefully analyze the text and return structured probabilistic outputs. Use the definitions below strictly. Return ONLY a valid JSON object conforming to the schema. Do NOT include explanations, commentary, or markdown blocks.",
+  "definitions": {
+    "direction_of_impact": {
+      "positive": "AI improves revenue, efficiency, competitive position, or strategic advantage.",
+      "negative": "AI increases cost, risk, disruption, or competitive threat.",
+      "other": "Neutral, descriptive, or unclear mentions."
+    },
+    "significance_level": {
+      "low": "Minor operational mention.",
+      "moderate": "Meaningful but not central to firm strategy.",
+      "high": "Strategically important or financially material.",
+      "score_range": "Numeric expected value between 0 and 3."
+    },
+    "primary_economic_topic": [
+      "labor",
+      "investment",
+      "revenue",
+      "competition",
+      "M&A",
+      "other"
+    ],
+    "timeline": {
+      "happened": "Already realized/deployed historically.",
+      "current": "Ongoing implementation/active use.",
+      "planning": "Future intention or roadmap description.",
+      "other": "General or hypothetical mentions."
+    },
+    "aggressiveness": {
+      "active": "Firm is directly developing, customizing, or deploying AI models.",
+      "passive": "AI is embedded in purchased third-party tools or mentioned indirectly.",
+      "other": "Risk disclosures or macro-level comments."
+    }
+  },
+  "output_schema": {
+    "relevance_score": "float (0.0 to 1.0 representing how meaningfully the paragraph is about AI)",
+    "direction": {
+      "positive": "float (probability 0.0 to 1.0)",
+      "negative": "float (probability 0.0 to 1.0)",
+      "other": "float (probability 0.0 to 1.0)"
+    },
+    "significance_score": "float (expected value from 0.0 to 3.0)",
+    "topics": {
+      "labor": "float (probability)",
+      "investment": "float (probability)",
+      "revenue": "float (probability)",
+      "competition": "float (probability)",
+      "M&A": "float (probability)",
+      "other": "float (probability)"
+    },
+    "timeline": {
+      "happened": "float (probability)",
+      "current": "float (probability)",
+      "planning": "float (probability)",
+      "other": "float (probability)"
+    },
+    "aggressiveness": {
+      "active": "float (probability)",
+      "passive": "float (probability)",
+      "other": "float (probability)"
+    },
+    "overall_confidence": "float (0.0 to 1.0 self-reported model confidence)"
+  }
+}
